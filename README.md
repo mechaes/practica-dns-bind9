@@ -59,15 +59,3 @@ Nombre: Juanjo
 
 Repositorio: mechaes/practica-dns-bind9
 
-
----
-
-### ¿Cómo subirlo a GitHub?
-Como ya tienes la URL corregida, haz esto en tu terminal:
-
-1. `nano README.md` (pega el texto de arriba, guarda y sal).
-2. `git add README.md`
-3. `git commit -m "Añadido README explicativo"`
-4. `git push origin main`
-
-¡Con esto ya tienes el repositorio de 10! ¿Quieres que te ayude con algo más para el PDF?
