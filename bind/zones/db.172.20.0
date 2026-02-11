@@ -1,0 +1,12 @@
+$TTL 86400
+@   IN  SOA ns1.deaw.es. admin.deaw.es. (
+        2026011601 ; Serial
+        3600
+        1800
+        604800
+        86400 )
+
+@       IN  NS  ns1.deaw.es.
+
+2       IN  PTR ns1.deaw.es.
+10      IN  PTR juicy.deaw.es. 

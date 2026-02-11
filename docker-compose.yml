@@ -1,0 +1,28 @@
+services:
+  dns:
+    image: ubuntu/bind9:latest    # CAMBIA A ESTA IMAGEN
+    container_name: dns-bind9
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./bind/named.conf.options:/etc/bind/named.conf.options:ro
+      - ./bind/named.conf.local:/etc/bind/named.conf.local:ro
+      - ./bind/zones:/etc/bind/zones:ro
+    networks:
+      dnsnet:
+        ipv4_address: 172.20.0.2
+
+  web:
+    image: nginx:alpine
+    container_name: web-demo
+    networks:
+      dnsnet:
+        ipv4_address: 172.20.0.10
+
+networks:
+  dnsnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24

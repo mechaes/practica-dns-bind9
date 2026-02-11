@@ -1,0 +1,18 @@
+acl confiables {
+  172.20.0.0/24;   // red Docker (interna)
+  127.0.0.1;       // el host, por si consultas desde localhost
+};
+
+options {
+  directory "/var/cache/bind";
+
+  listen-on { any; };
+  listen-on-v6 { none; };
+
+  allow-query { any; };
+
+  recursion yes;
+  allow-recursion { any; };
+
+  allow-transfer { none; };
+};
